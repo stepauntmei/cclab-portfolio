@@ -13,7 +13,6 @@ function draw() {
 	drawHead(200 + sway, 150);
 }
 
-//flowerrrrs
 function drawFlower(x, y, size) {
 	stroke(0);
 	strokeWeight(2);
@@ -30,7 +29,6 @@ function drawFlower(x, y, size) {
 	fill(225, 216, 178);
 }
 
-//leaf
 function drawLeaf(x, y, size) {
 	stroke(0);
 	strokeWeight(2);
@@ -38,22 +36,18 @@ function drawLeaf(x, y, size) {
 	triangle(x - size * 0.25, y + size * 0.5,x, y - size * 0.5, x + size * 0.25, y + size * 0.5);
 }
 
-//4leaf+3flower
 function drawHead(x, y) {
 	stroke(0);
 	strokeWeight(2);
 
-	//4
 	drawLeaf(x - 75, y - 30, 65);
 	drawLeaf(x - 35, y - 55, 70);
 	drawLeaf(x + 35, y - 65, 75);
 	drawLeaf(x + 85, y - 25, 65);
-	//3
 	drawFlower(x - 45, y + 15, 55);
 	drawFlower(x + 10, y - 25, 60);
 	drawFlower(x + 50, y + 15, 55);
 	fill(255);
-	//paper
 	beginShape();
 	fill(183, 193, 212);
 	vertex(x - 90, y + 45);
@@ -65,7 +59,6 @@ function drawHead(x, y) {
 	line(x + 90, y + 45, x + 35, y + 120);
 }
 
-//body mid
 function drawBody(x, y) {
 	stroke(0);
 	strokeWeight(3);
@@ -85,7 +78,6 @@ function drawBody(x, y) {
 	vertex(x, y - 40);
 	vertex(x - 20, y - 70);
 	endShape(CLOSE);
-	//shell
 	ellipse(x + 5, y + 30, 25, 70);
 	fill(160, 132, 177);
 	ellipse(x + 55, y + 30, 155, 210);
@@ -102,7 +94,6 @@ function drawBody(x, y) {
 	circle(x + 130, y + 12, 20);
 }
 
-// bottom:legs
 function drawLegs(x, y) {
 	stroke(0);
 	strokeWeight(3);

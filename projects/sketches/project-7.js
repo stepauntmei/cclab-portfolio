@@ -1,4 +1,3 @@
-//I used ai to help me debug for this project, I ran into some problem for changing the scenes durng this project and cant find why, so i asked ai how do i fix it TT
 let scene = 0;
 let player;
 let objects = [];
@@ -12,7 +11,6 @@ function setup() {
 	pixelDensity(1);
 	player = new Player(380, 475);
 	objects = [
-		// clues
 		new RoomObject(
 			45, 350, 290, 160,
 			"Bed", "bed",
@@ -35,7 +33,6 @@ function setup() {
 			true, 3
 		),
 
-    // disturb objects
 		new RoomObject(
 			350, 335, 65, 175,
 			"Plant", "plant",
@@ -76,7 +73,6 @@ function bedroomScene() {
 	drawRoom();
 	drawWindowFrame();
 	drawDecorations();
-	//click
 	for (let obj of objects) {
 		obj.display();
 	}
@@ -85,13 +81,10 @@ function bedroomScene() {
 	drawInterface();
 }
 
-//bg
 function drawRoom() {
 	noStroke();
-	//wall
 	fill("#F7E4DE");
 	rect(0, 0, width, FLOOR_Y);
-	//floor
 	fill("#DAB59F");
 	rect(0, FLOOR_Y, width, height - FLOOR_Y);
 	stroke("#C89E89");
@@ -206,7 +199,6 @@ function drawWindow(x, y, w, h, view) {
 	function drawDefaultWindow() {
 		fill("#BBDCE8");rect(0, 0, 200, 170);
 
-  //outside
 		fill("#CFDED4");
 		rect(0, 120, 200, 50);
 		fill("#AAB7B2");
@@ -346,14 +338,12 @@ function endingScene() {
 	fill("#FFE2A0");
 	circle(650, 115, 105);
 	
-	// cloudie
 	fill("#FFFFFF");
 	ellipse(145, 115, 125, 50);
 	ellipse(200, 105, 95, 60);
 	ellipse(425, 165, 130, 52);
 	ellipse(480, 155, 95, 62);
 	
-	//shan
 	fill("#B3D5AF");
 	ellipse(180, 590, 650, 390);
 	fill("#8DBB9B");
@@ -400,7 +390,6 @@ class Player {
 		this.speed = 3;
 	}
 
-	//playerrrr
 	display() {
 		push();
 		translate(this.x, this.y);
@@ -437,7 +426,6 @@ class Player {
 		}
 		this.x = constrain(this.x, 0, width - this.w);
 
-//used ai to understand this part aswell, how to make player only move on ground
     this.y = constrain(
       this.y,
       FLOOR_Y + 12,
@@ -445,7 +433,6 @@ class Player {
     );
   }
 }
-//till here, this part ai helped me
 
 class RoomObject {
 	constructor( x, y, w, h, name, type, isClue, view, decoyMessage = "") 
@@ -472,7 +459,6 @@ class RoomObject {
 			this.drawToy();
 		}
 		
-//point check
 		if (this.isClue && this.collected) {
 			fill("#75A685");
 			circle(this.x + this.w - 12, this.y + 12, 19);
@@ -481,7 +467,6 @@ class RoomObject {
 			textSize(13);
 			text("✓", this.x + this.w - 12, this.y + 11);}
 	}
-//bed
 	drawBed() {
 		fill("#9D7D75");
 		rect(this.x, this.y, 26, 145, 10, 10, 2, 2);

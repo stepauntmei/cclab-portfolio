@@ -1,4 +1,3 @@
-// defining everything yee
 let days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 let sessionDays = [0, 0, 1, 1, 2, 3, 3, 3, 4, 6];
 let times = [11, 22, 8, 0, 14, 7, 17, 19, 20, 19];
@@ -7,7 +6,6 @@ let moods = ["sleepy", "sleepy", "happy", "calming", "excited", "sleepy", "relax
 let activities = ["Going to school","Going home","Going to school","Going home","Studying","Going to school","Walking to SoHo", "Going home","Showering","Calling a friend"];
 let view = 0;
 
-//canvas
 function setup() {
 	const canvas = createCanvas(600, 600);
 	canvas.parent('sketch-container');
@@ -16,7 +14,6 @@ function setup() {
 }
 
 function draw() {
-	//bg+text
 	background(20, 21, 38);
 	noStroke();
 	textAlign(CENTER);
@@ -27,19 +24,16 @@ function draw() {
 	textSize(12);
 	text("Listening habits for Mei"+"😸🤍", 300, 67);
 
-	//total calculate
 	let total = 0;
 	for (let i = 0; i < songs.length; i++) {
 		total += songs[i];
 	}
-	//total 82
 	fill(255);
 	textSize(36);
 	text(total, 300, 122);
 	fill(180);
 	textSize(12);
 	text("SONGS LISTENED TO", 300, 143);
-	//strokes for the week graph
 	stroke(65, 67, 90);
 	strokeWeight(1);
 
@@ -49,16 +43,13 @@ function draw() {
 	}
 	noStroke();
 
-	//data blob sizing, 
 	for (let i = 0; i < songs.length; i++) {
 		let x = 75 + sessionDays[i] * 75;
 		let y = map(times[i], 0, 23, 190, 470);
 		let size = songs[i] * 3;
 
-		// blob movement up and down
 		let movement = sin(frameCount * 0.025 + i) * 5;
 
-		// colors for blob
 		let r = 140;
 		let g = 175;
 		let b = 255;
@@ -68,7 +59,6 @@ function draw() {
 			} else {r = 140; g = 230; b = 205;
 			}
 		}
-		//deco the blob
 		noStroke();
 		fill(r, g, b, 35);
 		circle(x, y + movement, size + 25);
@@ -95,17 +85,14 @@ function draw() {
 	else {
 		text("VIEW 2 — The MOOD", 300, 550);
 
-		//happy
 		fill(255, 155, 190);
 		circle(150, 572, 9);
 		fill(200);
 		text("Happy", 183, 576);
-		//sleepy
 		fill(145, 155, 255);
 		circle(280, 572, 9);
 		fill(200);
 		text("Sleepy", 315, 576);
-		//calmmm
 		fill(140, 230, 205);
 		circle(410, 572, 9);
 		fill(200);
@@ -116,7 +103,6 @@ function draw() {
 	textSize(10);
 	text("Click to view my mood!", 300, 595);
 }
-//press
 function mousePressed() {
 	if (view === 0) 
 	{

@@ -9,7 +9,6 @@ function setup() {
 	canvas.parent('sketch-container');
 	pixelDensity(1);
 
-	// random starting
 	myHour = floor(random(1, 6));
 	myMinute = floor(random(0, 60));
 	mySecond = floor(random(0, 60));
@@ -19,7 +18,6 @@ function setup() {
 function draw() {
 	background(35, 39, 54);
 
-	// makin it move
 	if (millis() - lastSecond >= 1000) {
 		mySecond++;
 		lastSecond = millis();
@@ -39,10 +37,8 @@ function draw() {
 	}
 	push();
 
-	//move with mouse
 	translate(mouseX - 300, mouseY - 300);
 	translate(300, 300);
-	//change size if clicked
 	if (bigger == true) {
 		scale(1.2);
 	} else {
@@ -50,14 +46,12 @@ function draw() {
 	}
 	translate(-300, -300);
 
-	//draw
 	drawHourThreads(myHour);
 	drawMinuteThreads(myMinute);
 	drawSecondStitches(mySecond);
 	pop();
 }
 
-//hour color
 function drawHourThreads(myHour) {
 	let stripeColors = [
 		[210, 80, 100],
@@ -67,7 +61,6 @@ function drawHourThreads(myHour) {
 		[230, 220, 200]
 	];
 
-	//hour stipes
 	for (let i = 0; i < myHour; i++) {
 		let stripeStep = floor(i / 2) + 1;
 		let x;
@@ -97,7 +90,6 @@ function drawHourThreads(myHour) {
 	}
 }
 
-// mins
 function drawMinuteThreads(myMinute) {
 	let startY = 100;
 	let textileHeight = 400;
@@ -108,7 +100,6 @@ function drawMinuteThreads(myMinute) {
 		let g;
 		let b;
 
-		// color
 		if (i % 5 === 0) {
 			r = 230;
 			g = 68;
@@ -134,8 +125,6 @@ function drawMinuteThreads(myMinute) {
 		stroke(r, g, b, 180);
 		strokeWeight(1 + (i % 4) * 0.5);
 		beginShape();
-		// minutes wavey thread
-
 		for (let x = 70; x <= 530; x += 10) {
 			let uneven = sin(x * 0.04 + i) * 3;
 			vertex(x, y + uneven + wave);
@@ -153,7 +142,6 @@ function drawMinuteThreads(myMinute) {
 	}
 }
 
-// seconds
 function drawSecondStitches(mySecond) {
 	for (let i = 0; i < mySecond; i++) {
 		let column = i % 10;
@@ -186,7 +174,6 @@ function drawSecondStitches(mySecond) {
 	}
 }
 
-// press mouse
 function mousePressed() {
 	if (bigger == false) {
 		bigger = true;
