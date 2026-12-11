@@ -1,3 +1,1 @@
-# CCLab Portfolio
-Meiyi Lau's work for finals
-Including all works done for this semster for CCLab
+my portfolio for cclab made with HTML, CSS, JavaScript and p5.js.
